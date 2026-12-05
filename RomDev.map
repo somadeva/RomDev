@@ -1,5 +1,47 @@
-﻿; TECkit mapping for Unicode romanised Skt. to DN conversion 
-;Updated March 23, 2010 9:53:03 PM EDT
+EncodingName  "IAST-Devanagari Latin transliteration to Devanagari"
+DescriptiveName "IAST Latin transliteration to Devanagari"
+Version "1.2"
+Contact "https://github.com/wujastyk/xetex-devanagari"
+RegistrationAuthority "n/a"
+RegistrationName "RomDev"
+Copyright "(c) 2021 Daniel Stender and Somdev Vasudev and Dominik Wujastyk"
+
+; changelog:
+;
+; 2026-12-05 word-initial aṃ and aḥ (aṃsa, aṃśa) now give अं, अः; before,
+;  the अ was lost because the rules for -aṃ/-aḥ also fired at the start of a word.
+;
+; 2021-11-01 added jihvamūlīya and upadhmanīya 
+;
+; 2021-10-19 added the changes from urukrama at Github, adding 
+;  - the devanagari abbreviation sign and
+;  - initial aṃ, avagraha and anusvara and om symbol  
+; (https://github.com/somadeva/RomDev/pull/3).
+; 
+; 2014-07-26 added the following CC license, with explicit permission from Somdev Vasudeva:
+; 
+;   This work is licensed under the Creative Commons Attribution 4.0 International License. 
+;   To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.
+; 
+; v0.3. An improved version of my earlier TECkit map to dynamically convert UTF8 Romanized Sanskrit and Prakrit to Devanagari in XeLaTeX. This version fixes:
+; 
+; —Roman capitals are converted.
+; @@ -10,4 +15,4 @@ v0.3. An improved version of my earlier TECkit map to dynamically convert UTF8 R
+; 
+; —Support for Prakrit. You can use diaereses (gaa = gaä) and breves (only initial short e and o for now, e.g. ĕttha etc. ) and tildes to mark prosodically short nasalisations (e.g. tāĩ vs. tāiṃ or tāïṃ). 
+; 
+; Outstanding is support for Vedic accents.
+; 
+;
+; The older file header from the version released on Somdev's
+; <a =href"https://web.archive.org/web/20101017085126/http://sarasvatam.blogspot.com/2010/03/updated-teckit-romdev.html">Sārasvataṃ Cakṣuḥ</a> blog, March 2010:
+; An updated version of my earlier RomDev.map file that now supports Prakrit. You can use diaereses (gaa = gaä) and 
+; breves (only initial short e and o for now, e.g. ĕttha etc. ) and tildes to mark prosodically short nasalisations (e.g. tāĩ vs. tāiṃ or tāïṃ).
+; TECkit mapping for Unicode romanised Skt. to DN conversion
+; v0.2 Updated March 23, 2010 9:53:03 PM EDT
+
+
+
 
 LHSName "UNICODE"
 RHSName "UNICODE"
@@ -8,38 +50,36 @@ Define NUL U+007F
 
 pass(Unicode)
 
-UniClass [LTR] = ( U+0100 U+0101 'i' 'I' U+012A U+012B 'u' 'U' U+016A U+016B U+1E5A U+1E5B U+1E5C U+1E5D 'E' 'e' 'Ai'  'ai' 'O' 'o' 'Au' 'au' U+1E36 U+1E37 U+1E38 U+1E39 U+1E42 U+1E43 U+1E24 U+1E25 'K' 'k' 'Kh' 'kh' 'G'  'g' 'Gh' 'gh' U+1E44 U+1E45 'C' 'c' 'Ch' 'ch' 'J' 'j' 'Jh' 'jh' 'Ñ' 'ñ' U+1E6C U+1E6D 'U+1E6C h' 'U+1E6D h' U+1E0C U+1E0D 'U+1E0C h' 'U+1E0D h' U+1E46 U+1E47 'T' 't' 'Th' 'th' 'D' 'd' 'Dh' 'dh' 'N' 'n' 'P' 'p' 'Ph' 'ph' 'B' 'b' 'Bh' 'bh' 'M' 'm' 'Y' 'y' 'R' 'r' 'L' 'l' 'V' 'v' U+015A U+015B U+1E62 U+1E63 'S' 's' 'H' 'h' )
+UniClass [LTR] = ( U+0100 U+0101 'i' 'I' U+012A U+012B 'u' 'U' U+016A U+016B U+1E5A U+1E5B U+1E5C U+1E5D 'E' 'e' 'Ai' 'ai' 'O' 'o' 'Au' 'au' U+1E36 U+1E37 U+1E38 U+1E39 U+1E42 U+1E43 U+1E24 U+1E25 'K' 'k' 'Kh' 'kh' 'G' 'g' 'Gh' 'gh' U+1E44 U+1E45 'C' 'c' 'Ch' 'ch' 'J' 'j' 'Jh' 'jh' 'Ñ' 'ñ' U+1E6C U+1E6D 'U+1E6C h' 'U+1E6D h' U+1E0C U+1E0D 'U+1E0C h' 'U+1E0D h' U+1E46 U+1E47 'T' 't' 'Th' 'th' 'D' 'd' 'Dh' 'dh' 'N' 'n' 'P' 'p' 'Ph' 'ph' 'B' 'b' 'Bh' 'bh' 'M' 'm' 'Y' 'y' 'R' 'r' 'L' 'l' 'V' 'v' U+015A U+015B U+1E62 U+1E63 'S' 's' 'H' 'h' )
 
 UniClass [rMedVow] = ( U+0100 U+0101 'I' 'i' U+012A U+012B 'U' 'u' U+016A U+016B U+1E5A U+1E5B U+1E5C U+1E5D 'E' 'e' U+0114 U+0115 'Ai' 'ai' 'O' 'o' U+014E U+014F 'Au' 'au' U+1E36 U+1E37 U+1E38 U+1E39 U+1E42 U+1E43 U+1E24 U+1E25 )
 
-;UniClass [dMedVow] = ( U+093E U+093F U+0940 U+0941 U+0942 U+0943 U+0944 U+0947 U+0948 U+094B U+094C U+0962 U+0963 U+0902 U+0903 )
 
 UniClass [rCons] = ( 'k' 'K' 'kh' 'Kh' 'G' 'g' 'Gh' 'gh' U+1E44 U+1E45 'C' 'c' 'Ch' 'ch' 'J' 'j' 'Jh' 'jh' 'Ñ' 'ñ' U+1E6C U+1E6D 'U+1E6C h' 'U+1E6D h' U+1E0C U+1E0D 'U+1E0C h' 'U+1E0D h' U+1E46 U+1E47 'T' 't' 'Th' 'th' 'D' 'd' 'Dh' 'dh' 'N' 'n' 'P' 'p' 'Ph' 'ph' 'B' 'b' 'Bh' 'bh' 'M' 'm' 'Y' 'y' 'R' 'r' 'L' 'l' 'V' 'v' U+015A U+015B U+1E62 U+1E63 'S' 's' 'H' 'h' )
 
-;UniClass [dCons] = ( U+0915 U+0916 U+0917 U+0918 U+0919 U+091A U+091B U+091C U+091D U+091E U+091F U+0920 U+0921 U+0922 U+0923 U+0924 U+0925 U+0926 U+0927 U+0928 U+092A U+092B U+092C U+092D U+092E U+092F U+0930 U+0932 U+0935 U+0936 U+0937 U+0938 U+0939 )
 
 ;initial vowels
 
-'a' / ^[rCons] _ <> U+0905 
-'a' / 'a'_  <> U+0905 
-'A' / ^[rCons] _ <> U+0905 
+'a' / ^[rCons] _ <> U+0905
+'a' / 'a'_ <> U+0905
+'A' / ^[rCons] _ <> U+0905
 U+00E4 <> U+0905; ä
 U+00E4 <> U+0905; Ä
-U+0100 / ^[rCons] _ <> U+0906 
-U+0101 / ^[rCons] _ <> U+0906 
-'i' / ^[rCons] _ <> U+0907 
-'I' / ^[rCons] _ <> U+0907 
+U+0100 / ^[rCons] _ <> U+0906
+U+0101 / ^[rCons] _ <> U+0906
+'i' / ^[rCons] _ <> U+0907
+'I' / ^[rCons] _ <> U+0907
 U+00EF <> U+0907; ï
 U+00CF <> U+0907; Ï
 U+0129 / ^[rCons] _ <> U+0907 U+0901; i + candrabindu
-U+012A / ^[rCons] _ <> U+0908 
-U+012B / ^[rCons] _ <> U+0908 
-'u' / ^[rCons] _ <> U+0909 
-'U' / ^[rCons] _ <> U+0909 
+U+012A / ^[rCons] _ <> U+0908
+U+012B / ^[rCons] _ <> U+0908
+'u' / ^[rCons] _ <> U+0909
+'U' / ^[rCons] _ <> U+0909
 U+00FC <> U+0909; ü
 U+00DC <> U+0909; Ü
-U+016A / ^[rCons] _ <> U+090A 
-U+016B / ^[rCons] _ <> U+090A 
+U+016A / ^[rCons] _ <> U+090A
+U+016B / ^[rCons] _ <> U+090A
 U+1E5A / ^[rCons] _ <> U+090B;initial Ṛ
 U+1E5B / ^[rCons] _ <> U+090B
 U+1E5C / ^[rCons] _ <> U+0960;initial Ṝ
@@ -50,22 +90,22 @@ U+1E38 / ^[rCons] _ <> U+0961;initial Ḹ
 U+1E39 / ^[rCons] _ <> U+0961
 'e' / ^[rCons] _ <> U+090F
 'E' / ^[rCons] _ <> U+090F
-U+0114  / ^[rCons] _ <> U+090D
+U+0114 / ^[rCons] _ <> U+090D
 U+0115 / ^[rCons] _ <> U+090D
 'ai' / ^[rCons] _ <> U+0910
 'Ai' / ^[rCons] _ <> U+0910
 'o' / ^[rCons] _ <> U+0913
 'O' / ^[rCons] _ <> U+0913
 U+00F5 / ^[rCons] _ <> U+0913 U+0901; o + candrabindu
-U+014E  / ^[rCons] _ <> U+0911
+U+014E / ^[rCons] _ <> U+0911
 U+014F / ^[rCons] _ <> U+0911
 'au' / ^[rCons] _ <> U+0914
 'Au' / ^[rCons] _ <> U+0914
 
 ;non-final consonants
 
-'k' / _ [rMedVow] <> U+0915 
-'K' / _ [rMedVow] <> U+0915 
+'k' / _ [rMedVow] <> U+0915
+'K' / _ [rMedVow] <> U+0915
 'kh' / _ [rMedVow] <> U+0916
 'Kh' / _ [rMedVow] <> U+0916
 'g' / _ [rMedVow] <> U+0917
@@ -152,14 +192,21 @@ U+1E43 <> U+0902 ;ṃ
 U+1E25 <> U+0903 ;ḥ
 
 
-U+0061 U+1E43 / [rMedVow] _ <>  U+0905 U+0902 ;Vaṃ
+U+0061 U+1E43 / [rMedVow] _ <> U+0905 U+0902 ;Vaṃ
 U+0061 U+1E43 / U+0061 _ <> U+0905 U+0902 ;aaṃ
-U+0061 U+1E25  / [rMedVow] _ <> U+0905 U+0903 ;Vaḥ
+U+0061 U+1E25 / [rMedVow] _ <> U+0905 U+0903 ;Vaḥ
 U+0061 U+1E25 / U+0061 _ <> U+0905 U+0903 ;aaḥ
 
-U+0061 U+1E43 / ^[rMedVow] _ <> U+0902 ;aṃ
-U+0061 U+1E43 / ^U+0061 _ <> U+0902 ;aṃ
-U+0061 U+1E25 <> U+0903 ;aḥ
+; after a consonant only: word-initial aṃ/aḥ (aṃsa, aṃśa) keep their अ
+U+0061 U+1E43 / [rCons] _ <> U+0902 ;Caṃ
+U+0061 U+1E25 / [rCons] _ <> U+0903 ;Caḥ
+
+'A' U+1E43 <> U+0905 U+0902 ; ugly fix for initial aṃ
+
+; 'ṃ
+U+0027 U+1E43 <> U+0902 U+093D
+U+2019 U+1E43 <> U+0902 U+093D
+U+02BC U+1E43 <> U+0902 U+093D
 
 
 ;final cons
@@ -198,13 +245,25 @@ U+1E63 <> U+0937 U+094D
 's' <> U+0938 U+094D
 'h' <> U+0939 U+094D
 
+; upadhmanīya and jihvamūlīya
+
+'ḫ' <> U+1CF6   ; upadhmanīya
+'ẖ' <> U+1CF5   ; jihvamūlīya 
+
+;'ḫ' <> U+1CF6 094D ; upadhmanīya
+;'ẖ' <> U+1CF5 094D ; jihvamūlīya 
+
+
 ;avagraha and daṇḍa
 
-U+02BC <> U+093D ;styled apostrophe
-U+2019 <> U+093D ;styled apostrophe
-U+0027 <> U+093D ;unstyled apostrophe
-U+002F U+002F <> U+0965 ;double daṇḍa
-U+002F <> U+0964 ;single daṇḍa
+U+02BC <> U+093D ; ʼ styled apostrophe
+U+2019 <> U+093D ; ’ styled apostrophe
+U+0027 <> U+093D ;' unstyled apostrophe
+U+002F U+002F <> U+0965 ; // double daṇḍa 
+U+002F <> U+0964 ; / single daṇḍa
+
+; abbreviation sign
+U+00B0 <> U+0970
 
 ;numerals
 
@@ -219,12 +278,12 @@ U+0037 <> U+096D ; 7
 U+0038 <> U+096E ; 8
 U+0039 <> U+096F ; 9
 
+; praṇava
+'oṃ' / _ ^[LTR] <> U+0950
+
 pass(Unicode)
 
 UniClass [dCons] = ( U+0915 .. U+0939 )
 
 [dCons]=D 'a' <> @D ;strips the -a off consonants
 [dCons]=D 'A' <> @D ;strips the -A off consonants
-
-
-
